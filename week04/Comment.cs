@@ -16,6 +16,6 @@ public class Comment
 
   public string GetText()
   {
-      return _text;
+    return _text;
   }
 }
