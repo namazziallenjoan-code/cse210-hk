@@ -4,7 +4,7 @@ class Program
 {
     static void Main(string[] args)
     {
-       // Create the first video
+    // Create the first video
         Video video1 = new Video(
             "Learning C# Programming",
             "Allen Tutorials",
@@ -17,36 +17,37 @@ class Program
 
         // Create the second video
         Video video2 = new Video(
-            "Introduction to Python",
+            "Introduction to Web Development",
             "Code Academy",
-            450
+            850
         );
 
-        video2.AddComment(new Comment("Sarah", "Python is interesting."));
-        video2.AddComment(new Comment("David", "Great explanation!"));
-        video2.AddComment(new Comment("John", "Thank you for sharing."));
+        video2.AddComment(new Comment("Sarah", "I love learning HTML and CSS."));
+        video2.AddComment(new Comment("David", "This was easy to understand."));
+        video2.AddComment(new Comment("James", "Great explanation!"));
 
         // Create the third video
         Video video3 = new Video(
-            "Web Development Basics",
-            "Tech World",
+            "How to Build Your First Website",
+            "Web Design School",
             720
         );
 
-        video3.AddComment(new Comment("Grace", "I love web development."));
-        video3.AddComment(new Comment("James", "This was easy to follow."));
-        video3.AddComment(new Comment("Anna", "Excellent content!"));
+        video3.AddComment(new Comment("Alice", "I built my first website!"));
+        video3.AddComment(new Comment("John", "Thank you for sharing."));
+        video3.AddComment(new Comment("Grace", "Very informative lesson."));
+        video3.AddComment(new Comment("Daniel", "Looking forward to the next lesson."));
 
         // Create the fourth video
         Video video4 = new Video(
-            "Introduction to HTML and CSS",
-            "Web Skills",
-            500
+            "Introduction to Python Programming",
+            "Programming World",
+            900
         );
 
-        video4.AddComment(new Comment("Michael", "Very informative."));
-        video4.AddComment(new Comment("Linda", "I enjoyed this lesson."));
-        video4.AddComment(new Comment("Brian", "Looking forward to more."));
+        video4.AddComment(new Comment("Michael", "Python is interesting."));
+        video4.AddComment(new Comment("Linda", "I understand variables now."));
+        video4.AddComment(new Comment("Robert", "Excellent tutorial!"));
 
         // Store all videos in a list
         List<Video> videos = new List<Video>();
@@ -56,11 +57,11 @@ class Program
         videos.Add(video3);
         videos.Add(video4);
 
-        // Display information for every video
+        // Display all videos and their comments
         foreach (Video video in videos)
         {
-            video.DisplayVideoInfo();
-        }
+            video.DisplayVideo();
+        }  
      
     }
 }
