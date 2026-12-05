@@ -4,6 +4,14 @@ class Program
 {
     static void Main(string[] args)
     {
+       // Creativity and exceeding requirements:
+       // 1. A level system allows users to advance every time they earn
+       //    another 1,000 points.
+       // 2. Motivational messages encourage users to continue working
+       //    towards their personal and spiritual goals.
+       // 3. The program validates positive number inputs to prevent
+       //    invalid goal values.
+       // 4. Users can view their score and current level at any time.
           GoalManager manager = new GoalManager();
 
         bool running = true;
