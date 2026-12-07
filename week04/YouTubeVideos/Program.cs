@@ -4,64 +4,82 @@ class Program
 {
     static void Main(string[] args)
     {
-    // Create the first video
+           // First video
         Video video1 = new Video(
             "Learning C# Programming",
             "Allen Tutorials",
             600
         );
 
-        video1.AddComment(new Comment("Joan", "Very helpful tutorial!"));
-        video1.AddComment(new Comment("Peter", "I learned something new."));
-        video1.AddComment(new Comment("Mary", "Please make more videos."));
+        video1.AddComment(new Comment("Joan", "This tutorial is very helpful."));
+        video1.AddComment(new Comment("Peter", "I learned a lot about C#."));
+        video1.AddComment(new Comment("Mary", "Thank you for sharing."));
+        video1.AddComment(new Comment("David", "Great programming lesson."));
 
-        // Create the second video
+        // Second video
         Video video2 = new Video(
-            "Introduction to Web Development",
+            "Introduction to Python",
             "Code Academy",
-            850
+            450
         );
 
-        video2.AddComment(new Comment("Sarah", "I love learning HTML and CSS."));
-        video2.AddComment(new Comment("David", "This was easy to understand."));
-        video2.AddComment(new Comment("James", "Great explanation!"));
+        video2.AddComment(new Comment("Sarah", "Python is easy to understand."));
+        video2.AddComment(new Comment("John", "Great explanation."));
+        video2.AddComment(new Comment("Grace", "I enjoyed this lesson."));
+        video2.AddComment(new Comment("James", "Very informative video."));
 
-        // Create the third video
+        // Third video
         Video video3 = new Video(
-            "How to Build Your First Website",
-            "Web Design School",
+            "Web Development Basics",
+            "Tech World",
             720
         );
 
-        video3.AddComment(new Comment("Alice", "I built my first website!"));
-        video3.AddComment(new Comment("John", "Thank you for sharing."));
-        video3.AddComment(new Comment("Grace", "Very informative lesson."));
-        video3.AddComment(new Comment("Daniel", "Looking forward to the next lesson."));
+        video3.AddComment(new Comment("Alice", "HTML and CSS are interesting."));
+        video3.AddComment(new Comment("Michael", "This helped me understand web development."));
+        video3.AddComment(new Comment("Paul", "I look forward to more tutorials."));
+        video3.AddComment(new Comment("Jane", "Excellent explanation."));
 
-        // Create the fourth video
+        // Fourth video
         Video video4 = new Video(
-            "Introduction to Python Programming",
-            "Programming World",
-            900
+            "Introduction to Computer Science",
+            "Learn With Us",
+            540
         );
 
-        video4.AddComment(new Comment("Michael", "Python is interesting."));
-        video4.AddComment(new Comment("Linda", "I understand variables now."));
-        video4.AddComment(new Comment("Robert", "Excellent tutorial!"));
+        video4.AddComment(new Comment("Peter", "A very useful introduction."));
+        video4.AddComment(new Comment("Joan", "I learned something new today."));
+        video4.AddComment(new Comment("Sarah", "Keep up the good work."));
+        video4.AddComment(new Comment("Daniel", "Thanks for this lesson."));
 
         // Store all videos in a list
-        List<Video> videos = new List<Video>();
+        List<Video> videos = new List<Video>
+        {
+            video1,
+            video2,
+            video3,
+            video4
+        };
 
-        videos.Add(video1);
-        videos.Add(video2);
-        videos.Add(video3);
-        videos.Add(video4);
-
-        // Display all videos and their comments
+        // Display video information and comments
         foreach (Video video in videos)
         {
-            video.DisplayVideo();
-        }  
-     
+            Console.WriteLine("------------------------------------");
+            Console.WriteLine($"Title: {video.GetTitle()}");
+            Console.WriteLine($"Author: {video.GetAuthor()}");
+            Console.WriteLine($"Length: {video.GetLength()} seconds");
+            Console.WriteLine($"Number of Comments: {video.GetNumberOfComments()}");
+
+            Console.WriteLine("Comments:");
+
+            foreach (Comment comment in video.GetComments())
+            {
+                Console.WriteLine(
+                    $"{comment.GetName()}: {comment.GetText()}"
+                );
+            }
+
+            Console.WriteLine();
+        }
     }
 }
